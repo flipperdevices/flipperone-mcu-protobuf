@@ -4,6 +4,10 @@ package Flipper_One_Frame;
 
 enum Encoding {
     PLAIN = 0;
+    // `data` is a series of opcodes. An opcode with the high bit set is followed
+    // by (opcode & 0x7F) pixels as they are; otherwise by one pixel, repeated
+    // (opcode & 0x7F) times. One byte per pixel (L8). The MCU sends PLAIN when
+    // this would be no smaller.
     RUN_LENGTH = 1;
     DEFLATE = 2;
     DEFLATE_RUN_LENGTH = 3;
